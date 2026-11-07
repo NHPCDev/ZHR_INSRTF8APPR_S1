@@ -1,0 +1,90 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Table
+        id="idmaterialRelativeTable"
+        mode="MultiSelect"
+        items="{viewModel>/MaterialRelationshipDetails}"
+        updateFinished="onManageMaterialRelationshipTableUpdateFinish"
+    >
+        <headerToolbar>
+            <OverflowToolbar id="idmaterialRelativeTableToolbar">
+                <Title
+                    id="idmaterialRelativeTableTitle"
+                    text="{i18n>ManageMaterialRelativeTableTitle}"
+                />
+               
+            </OverflowToolbar>
+        </headerToolbar>
+
+        <columns>
+            <Column id="idSlNoColumnMaterial">
+                <Text
+                    id="idSlNoTextMaterial"
+                    text="{i18n>sNoMaterialRelative}"
+                />
+            </Column>
+
+            <Column id="idMaterialRelativeNameColumn">
+                <Text
+                    id="idMaterialRelativeNameText"
+                    text="{i18n>materialRelativeNameColumnHdr}"
+                />
+            </Column>
+
+            <Column id="idPhoneColumnMaterial">
+                <Text
+                    id="idPhoneTextMaterial"
+                    text="{i18n>MaterialphoneColumnHdr}"
+                />
+            </Column>
+
+            <Column id="idPanColumnMaterial">
+                <Text
+                    id="idPanTextMaterial"
+                    text="{i18n>MaterialpanColumnHdr}"
+                />
+            </Column>
+
+            <!-- <Column id="idStatusColumnMaterial">
+                <Text
+                    id="idStatusTextMaterial"
+                    text="{i18n>MaterialstatusColumnHdr}"
+                />
+            </Column> -->
+        </columns>
+
+        <items>
+            <ColumnListItem id="idRelativeTableItemMaterial">
+                <cells>
+                    <Text
+                        id="idSlNoTextCellMaterial"
+                        text="{viewModel>SlNo}"
+                    />
+
+                    <Text
+                        id="idMaterialRelativeNameTextCell"
+                        text="{viewModel>NameOfFinancialGuide}"
+                    />
+                    <Text
+                        id="idMaterialPhoneTextCell"
+                        text="{viewModel>PhoneNoOfFinancialGuide}"
+                    />
+
+                    <Text
+                        id="idMaterialPanTextCell"
+                        text="{viewModel>PanOfOfFinancialGuide}"
+                    />
+                  
+                    <!-- <ObjectStatus
+                        id="idActiveStatusColumnTextMaterial"
+                        text="{viewModel>MatStatus}"
+                        state="{ path: 'viewModel>MatStatus', formatter: '.formatter.formatStatusState' }"
+                        class="statusBoldText"
+                    /> -->
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</core:FragmentDefinition>

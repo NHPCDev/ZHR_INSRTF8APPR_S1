@@ -2,6 +2,7 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
     xmlns:f="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
 >
     <Dialog
         id="idPreviewDialog"
@@ -102,7 +103,7 @@
                             />
                             <Text
                                 id="idTxtPreviewDesignation"
-                                text="{viewModel>/Header/Designation}"
+                                text="{viewModel>/EmpDetails/DESIG}"
                             />
                         </HBox>
 
@@ -118,7 +119,7 @@
                             />
                             <Text
                                 id="idTxtPreviewDepartment"
-                                text="{viewModel>/Header/Department}"
+                                text="{viewModel>/EmpDetails/DEP}"
                             />
                         </HBox>
 
@@ -142,8 +143,81 @@
                         </HBox>
                     </VBox>
 
-                    <!-- Self Details -->
+                    <!-- Basic  Details -->
+                    <Title
+                        id="idTitlePreviewBasicdetails"
+                        text="{i18n>previewBasicDetail}"
+                        level="H4"
+                        class="sapUiMediumMarginTop sapUiSmallMarginBottom"
+                    />
 
+                    <f:SimpleForm
+                        id="idForm8BasicDetailFormPrv"
+                        editable="true"
+                        layout="ColumnLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        singleContainerFullSize="true"
+                    >
+                        <f:content>
+                            <Label
+                                id="idF8Label5Prv"
+                                text="{i18n>Institution1}"
+                            />
+
+                            <Input
+                                id="idF8InpF1Prv"
+                                value="{viewModel>/Header/Institution}"
+                                editable="false"
+                            />
+                            <Label
+                                id="idF8Label51Prv"
+                                text="{i18n>Institution2}"
+                            />
+
+                            <Input
+                                id="idF8InpF12Prv"
+                                value="{viewModel>/Header/Institution2}"
+                                editable="false"
+                            />
+                            <Label
+                                id="idF8Label52Prv"
+                                text="{i18n>Institution3}"
+                            />
+
+                            <Input
+                                id="idF8InpF13Prv"
+                                value="{viewModel>/Header/Institution3}"
+                                editable="false"
+                            />
+
+                            <Label
+                                id="idF8Label6Prv"
+                                text="{i18n>PastEmployerLabel}"
+                            />
+
+                            <Input
+                                id="idF8InpF2Prv"
+                                value="{viewModel>/Header/PastEmployer}"
+                                editable="false"
+                            />
+
+                            <Label
+                                id="idF8Label4Prv"
+                                text="{i18n>DateOfJoiningLabel}"
+                            />
+
+                            <DatePicker
+                                id="idDesignationDatePrv"
+                                value="{viewModel>/Header/DateOfJoiningDP}"
+                                displayFormat="dd.MM.yyyy"
+                                editable="false"
+                            />
+                        </f:content>
+                    </f:SimpleForm>
+
+                    <!-- Self Details -->
                     <Title
                         id="idTitlePreviewSelf"
                         text="{i18n>previewSelfSection}"
@@ -212,87 +286,174 @@
                     </Table>
 
                     <!-- Relative Details -->
-
                     <Title
                         id="idTitlePreviewRelative"
                         text="{i18n>previewRelativeSection}"
                         level="H4"
                         class="sapUiMediumMarginTop sapUiSmallMarginBottom"
                     />
-
                     <Table
                         id="idTablePreviewRelative"
                         items="{viewModel>/RelativeDetails}"
                     >
                         <columns>
-                            <Column id="idColPreviewRelativeSerial">
+                            <Column
+                                id="idColHdrDtlComp1prv"
+                                width="6%"
+                            >
                                 <Text
-                                    id="idTxtPreviewRelativeSerial"
-                                    text="{i18n>previewSerialNumber}"
+                                    id="idColHdrTxtDtlComp1prv"
+                                    text="{i18n>sNoRelative}"
+                                />
+                            </Column>
+                            <Column id="idColHdrDtlComp5prv">
+                                <Text
+                                    id="idColHdrTxtDtlComp5prv"
+                                    text="{i18n>nameOfImmediateRelative}"
+                                />
+                            </Column>
+                            <Column id="idColHdrDtlComp4Prv">
+                                <Text
+                                    id="idColHdrTxtDtlComp4Prv"
+                                    text="{i18n>relationship}"
                                 />
                             </Column>
 
-                            <Column id="idColPreviewRelativeDpId">
+                            <Column id="idColHdrDtlComp2Prv">
                                 <Text
-                                    id="idTxtPreviewRelativeDpId"
-                                    text="{i18n>previewDpClientId}"
-                                />
-                            </Column>
-                            <Column id="idColPreviewNoOfSecurities">
-                                <Text
-                                    id="idTxtPreviewNoOfSecurities"
-                                    text="{i18n>previewNoOfSecurities}"
+                                    id="idColHdrTxtDtlComp2Prv"
+                                    text="{i18n>PANofImmediateRelative}"
                                 />
                             </Column>
 
-                            <Column id="idColPreviewRelativeName">
+                            <Column id="idColHdrDtlComp3Prv">
                                 <Text
-                                    id="idTxtPreviewRelativeName"
-                                    text="{i18n>previewImmediateRelative}"
+                                    id="idColHdrTxtDtlComp3Prv"
+                                    text="{i18n>MobileofImmediateRelative}"
+                                />
+                            </Column>
+                            <Column id="idColHdrDtlCompNoOfBondsPrv">
+                                <Text
+                                    id="idColHdrTxtDtlCompNoOfBondsPrv"
+                                    text="{i18n>noOfBonds}"
                                 />
                             </Column>
 
-                            <Column id="idColPreviewRelativeRelation">
+                            <Column id="idColHdrDtlComp31Prv">
                                 <Text
-                                    id="idTxtPreviewRelativeRelation"
-                                    text="{i18n>relationOfImmediateRelative}"
+                                    id="idColHdrTxtDtlComp31Prv"
+                                    text="{i18n>noOfEquityShares}"
                                 />
                             </Column>
-                            <Column id="idColPreviewRelativeRelationPRV">
+                            <Column id="idColHdrDtlComp32Prv">
                                 <Text
-                                    id="idTxtPreviewRelativeRelationPRV"
-                                    text="{i18n>Natureofsecurity}"
+                                    id="idColHdrTxtDtlComp32Prv"
+                                    text="{i18n>dpClientIDofRelative}"
                                 />
                             </Column>
                         </columns>
 
                         <items>
-                            <ColumnListItem id="idCliPreviewRelative">
+                            <ColumnListItem id="idCompDtlCllstItmPrv">
                                 <cells>
-                                    <Text
-                                        id="idTxtPreviewRelativeNo"
-                                        text="{viewModel>SlNo}"
+                                    <ObjectIdentifier
+                                        id="idObjtablDtlPrv"
+                                        title="{viewModel>SlNo}"
                                     />
                                     <Text
-                                        id="idTxtPreviewRelativeDPClient"
-                                        text="{viewModel>DPClientID}"
-                                    />
-                                    <Text
-                                        id="idTxtPreviewRelativeNoOfSecurities"
-                                        text="{viewModel>NoOfSecuritiesheld}"
-                                    />
-                                    <Text
-                                        id="idTxtPreviewRelativeImmediateName"
+                                        id="idReltbl01Prv"
                                         text="{viewModel>NameOfImmediateRelatives}"
                                     />
-
                                     <Text
-                                        id="idTxtPreviewRelativeRelationship"
+                                        id="idReltbl012Prv"
                                         text="{viewModel>RelationOfImmediateRelative}"
                                     />
                                     <Text
-                                        id="idTxtPreviewRelativeRelationshipPRV"
-                                        text="{viewModel>Natureofsecurity}"
+                                        id="idReltbl013Prv"
+                                        text="{viewModel>PanOfImmediateRelative}"
+                                    />
+                                    <Text
+                                        id="idReltbl014Prv"
+                                        text="{viewModel>PhoneNoOfImmediateRelative}"
+                                    />
+                                    <Text
+                                        id="idReltblNoOfbondsprv"
+                                        text="{viewModel>NoofBondSecuritiesHeld}"
+                                    />
+                                    <Text
+                                        id="idReltbl05prv"
+                                        text="{viewModel>NoofEquitySecuritiesHeld}"
+                                    />
+                                    <Text
+                                        id="idReltbl03Prv"
+                                        text="{viewModel>DPClientID}"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+                    <!-- Material relation details -->
+                    <Title
+                        id="idTitlePreviewMatRelative"
+                        text="{i18n>previewMaterialFinancialRelationship}"
+                        level="H4"
+                        class="sapUiMediumMarginTop sapUiSmallMarginBottom"
+                    />
+                    <Table
+                        id="idmaterialRelativeTablePrv"
+                        items="{viewModel>/MaterialRelationshipDetails}"
+                    >
+                        <columns>
+                            <Column id="idSlNoColumnMaterialPrv">
+                                <Text
+                                    id="idSlNoTextMaterialPrv"
+                                    text="{i18n>sNoMaterialRelative}"
+                                />
+                            </Column>
+
+                            <Column id="idMaterialRelativeNameColumnPrv">
+                                <Text
+                                    id="idMaterialRelativeNameTextPrv"
+                                    text="{i18n>materialRelativeNameColumnHdr}"
+                                />
+                            </Column>
+
+                            <Column id="idPhoneColumnMaterialPrv">
+                                <Text
+                                    id="idPhoneTextMaterialPrv"
+                                    text="{i18n>MaterialphoneColumnHdr}"
+                                />
+                            </Column>
+
+                            <Column id="idPanColumnMaterialPrv">
+                                <Text
+                                    id="idPanTextMaterialPrv"
+                                    text="{i18n>MaterialpanColumnHdr}"
+                                />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem id="idRelativeTableItemMaterialPrv">
+                                <cells>
+                                    <Text
+                                        id="idSlNoTextCellMaterialPrv"
+                                        text="{viewModel>SlNo}"
+                                    />
+
+                                    <Text
+                                        id="idMaterialRelativeNameTextCellPrv"
+                                        text="{viewModel>NameOfFinancialGuide}"
+                                    />
+                                    <Text
+                                        id="idMaterialPhoneTextCellPrv"
+                                        text="{viewModel>PhoneNoOfFinancialGuide}"
+                                    />
+
+                                    <Text
+                                        id="idMaterialPanTextCellPrv"
+                                        text="{viewModel>PanOfOfFinancialGuide}"
                                     />
                                 </cells>
                             </ColumnListItem>
@@ -316,6 +477,57 @@
                             formatter:'.formatter.formatUndertakingText'
                         }"
                     />
+                    <!-- declaration text
+                    <Title
+                        id="idTitlePreviewDeclaration"
+                        text="Declaration"
+                        level="H4"
+                        class="sapUiMediumMarginTop"
+                    />
+                    <Table
+                        id="idTableDeclarationprv"
+                        items="{viewModel>/declaration}"
+                        showSeparators="None"
+                        backgroundDesign="Transparent"
+                    >
+                        <columns>
+                            <Column
+                                id="idColumnUndertakingprv"
+                                width="auto"
+                            >
+                                <Text
+                                    id="idTextDeclarationprv"
+                                    text="{i18n>declaration}"
+                                />
+                            </Column>
+                            <Column
+                                id="idColumnAgreeprv"
+                                width="4rem"
+                                hAlign="End"
+                            >
+                                <Text
+                                    id="idTextAgreeprv"
+                                    text="{i18n>agree}"
+                                />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem id="idColumnListItemDeclarationprv">
+                                <cells>
+                                    <Text
+                                        id="idTextDeclarationCellprv"
+                                        text="{viewModel>text}"
+                                        wrapping="true"
+                                    />
+                                    <CheckBox
+                                        id="idCheckBoxDeclarationCellprv"
+                                        selected="{viewModel>selected}"
+                                        editable="false"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table> -->
                 </VBox>
             </ScrollContainer>
         </content>

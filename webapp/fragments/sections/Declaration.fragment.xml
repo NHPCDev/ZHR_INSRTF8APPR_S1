@@ -1,0 +1,15 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+   <VBox id="idDeclarationVBox" class="sapUiSmallMargin" width="96%" >
+        <FormattedText
+                        id="idPreviewUndertakingTextDelaration"
+                        class="sapUiSmallMarginTop"
+                        htmlText="{
+                            path:'viewModel>/Header/UndertakingText',
+                            formatter:'.formatter.formatUndertakingText'
+                        }"
+                    />
+   </VBox>
+</core:FragmentDefinition>

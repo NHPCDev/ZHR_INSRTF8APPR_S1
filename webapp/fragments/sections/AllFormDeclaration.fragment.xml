@@ -1,0 +1,56 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    class="sapUiSizeCompact"
+>
+    <VBox
+        id="idVboc"
+        class="sapUiSmallMargin"
+    >
+        <Table
+            id="idTableDeclaration"
+            items="{viewModel>/declaration}"
+            showSeparators="None"
+            backgroundDesign="Transparent"
+        >
+            <columns>
+                <Column
+                    id="idColumnUndertaking"
+                    width="auto"
+                >
+                    <Text
+                        id="idTextDeclaration"
+                        text="{i18n>declaration}"
+                    />
+                </Column>
+                <Column
+                    id="idColumnAgree"
+                    width="4rem"
+                    hAlign="End"
+                >
+                    <Text
+                        id="idTextAgree"
+                        text="{i18n>agree}"
+                    />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="idColumnListItemDeclaration">
+                    <cells>
+                        <Text
+                            id="idTextDeclarationCell"
+                            text="{viewModel>text}"
+                            wrapping="true"
+                        />
+                        <CheckBox
+                            id="idCheckBoxDeclarationCell"
+                            selected="{viewModel>selected}"
+                            editable="false"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+</core:FragmentDefinition>

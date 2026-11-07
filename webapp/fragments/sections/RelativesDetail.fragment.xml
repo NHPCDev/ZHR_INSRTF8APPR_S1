@@ -25,60 +25,8 @@
             </OverflowToolbar>
         </headerToolbar>
 
-        <!-- <columns>
-            <Column id="idColHdrDtlComp1">
-                <Text
-                    id="idColHdrTxtDtlComp1"
-                    text="{i18n>sNoRelative}"
-                />
-            </Column>
-            <Column id="idColHdrDtlComp5">
-                <Text
-                    id="idColHdrTxtDtlComp5"
-                    text="{i18n>noOfSecuritiesHeld}"
-                />
-            </Column>
-             <Column id="idColHdrDtlComp4">
-                <Text
-                    id="idColHdrTxtDtlComp4"
-                    text="{i18n>dpIdRelativeLbl}"
-                />
-            </Column>
-
-            <Column id="idColHdrDtlComp2">
-                <Text
-                    id="idColHdrTxtDtlComp2"
-                    text="{i18n>nameOfImmediateRelatives}"
-                />
-            </Column>
-
-            <Column id="idColHdrDtlComp3">
-                <Text
-                    id="idColHdrTxtDtlComp3"
-                    text="{i18n>relationOfImmediateRelative}"
-                />
-            </Column>
-
-           
-           
-        </columns>
-
-        <items>
-            <ColumnListItem id="idCompDtlCllstItm">
-                <cells>
-                    <ObjectIdentifier id="idObjtablDtl" title="{viewModel>SlNo}"
-                    />
-                   
-                    <Text id="idReltbl05" text="{viewModel>NoOfSecuritiesheld}" />
-                      <Text id="idReltbl03" text="{viewModel>DPClientID}" />
-                     <Text id="idReltbl01" text="{viewModel>NameOfImmediateRelatives}" />
-                    <Text id="idReltbl02" text="{viewModel>RelationOfImmediateRelative}" />
-                  
-                </cells>
-            </ColumnListItem>
-        </items> -->
          <columns>
-            <Column id="idColHdrDtlComp1">
+            <Column id="idColHdrDtlComp1" width="6%">
                 <Text
                     id="idColHdrTxtDtlComp1"
                     text="{i18n>sNoRelative}"
@@ -98,13 +46,6 @@
                 />
             </Column>
 
-              <Column id="idColHdrDtlCompNatureofsecurity">
-                <Text
-                    id="idColHdrTxtDtlCompNatureofsecurity"
-                    text="{i18n>Natureofsecurity}"
-                />
-            </Column>
-
             <Column id="idColHdrDtlComp2">
                 <Text
                     id="idColHdrTxtDtlComp2"
@@ -118,10 +59,17 @@
                     text="{i18n>MobileofImmediateRelative}"
                 />
             </Column>
+            <Column id="idColHdrDtlCompNoOfBonds">
+                <Text
+                    id="idColHdrTxtDtlCompNoOfBonds"
+                    text="{i18n>noOfBonds}"
+                />
+            </Column>
+
             <Column id="idColHdrDtlComp31">
                 <Text
                     id="idColHdrTxtDtlComp31"
-                    text="{i18n>noOfSecuruitiesHeldforRelative}"
+                    text="{i18n>noOfEquityShares}"
                 />
             </Column>
             <Column id="idColHdrDtlComp32">
@@ -142,10 +90,10 @@
                     />
                    <Text id="idReltbl01" text="{viewModel>NameOfImmediateRelatives}" />
                     <Text id="idReltbl012" text="{viewModel>RelationOfImmediateRelative}" />
-                    <Text id="idReltblNatureofsecurity" text="{viewModel>Natureofsecurity}" />
                     <Text id="idReltbl013" text="{viewModel>PanOfImmediateRelative}" />
                     <Text id="idReltbl014" text="{viewModel>PhoneNoOfImmediateRelative}" />
-                    <Text id="idReltbl05" text="{viewModel>NoOfSecuritiesheld}" />
+                   <Text id="idReltblNoOfbonds" text="{viewModel>NoofBondSecuritiesHeld}" />
+                    <Text id="idReltbl05" text="{viewModel>NoofEquitySecuritiesHeld}" />
                       <Text id="idReltbl03" text="{viewModel>DPClientID}" />
                   
                 </cells>

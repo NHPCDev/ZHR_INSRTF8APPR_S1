@@ -120,7 +120,7 @@
                                 </VBox>
                             </HBox>
                         </uxap:snappedHeading>
-                         <!-- PREVIEW ACTION -->
+                        <!-- PREVIEW ACTION -->
                         <uxap:actions>
                             <Button
                                 id="idPreviewBtnhdr"
@@ -135,26 +135,26 @@
 
                 <!-- SECTIONS -->
                 <uxap:sections>
-                     <uxap:ObjectPageSection
-                                id="_IDGenObjectPageSectionempDtls"
-                                title="{i18n>empDetails}"
+                    <uxap:ObjectPageSection
+                        id="_IDGenObjectPageSectionempDtls"
+                        title="{i18n>empDetails}"
+                        titleUppercase="false"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="_IDGenObjectPageSubSectionempDtls"
                                 titleUppercase="false"
                             >
-                                <uxap:subSections>
-                                    <uxap:ObjectPageSubSection
-                                        id="_IDGenObjectPageSubSectionempDtls"
-                                        titleUppercase="false"
-                                    >
-                                        <uxap:blocks>
-                                            <core:Fragment
-                                                id="idFragmentEmpDtls"
-                                                fragmentName="com.nhpc.zhrinsrtf8apprs1.fragments.sections.EmployeeDetails"
-                                                type="XML"
-                                            />
-                                        </uxap:blocks>
-                                    </uxap:ObjectPageSubSection>
-                                </uxap:subSections>
-                            </uxap:ObjectPageSection>
+                                <uxap:blocks>
+                                    <core:Fragment
+                                        id="idFragmentEmpDtls"
+                                        fragmentName="com.nhpc.zhrinsrtf8apprs1.fragments.sections.EmployeeDetails"
+                                        type="XML"
+                                    />
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
                     <!-- Tab 2 -->
                     <uxap:ObjectPageSection
                         id="idObjSecBasicDtlTab1"
@@ -176,7 +176,7 @@
                             </uxap:ObjectPageSubSection>
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
-                    <!-- BASIC DETAILS -->
+                    <!-- self DETAILS -->
                     <uxap:ObjectPageSection
                         id="idObjSecBasicDtl"
                         titleUppercase="false"
@@ -216,6 +216,72 @@
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
 
+                    <!-- MaterialRelative DETAILS -->
+                    <uxap:ObjectPageSection
+                        id="idObjSecCompDtlmaterialRelative"
+                        titleUppercase="false"
+                        title="{i18n>materialRelativeDetailsTab}"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="idObjSubSecCompDtlmaterialRelative"
+                            >
+                                <uxap:blocks>
+                                    <VBox
+                                        id="idObjSecCompDtlVBoxmaterialRelative"
+                                    >
+                                        <core:Fragment
+                                            fragmentName="com.nhpc.zhrinsrtf8apprs1.fragments.sections.MaterialRelationship"
+                                            type="XML"
+                                        />
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <!-- undertakings -->
+                    <uxap:ObjectPageSection
+                        id="idObjSecUndertaking"
+                        titleUppercase="false"
+                        title="{i18n>Declaration}"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="idObjSubSecCompDtlDeclaration"
+                            >
+                                <uxap:blocks>
+                                    <VBox id="idObjSecCompDtlVBoxDeclaration">
+                                        <core:Fragment
+                                            fragmentName="com.nhpc.zhrinsrtf8apprs1.fragments.sections.Declaration"
+                                            type="XML"
+                                        />
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <!-- declarations
+                    <uxap:ObjectPageSection
+                        id="idObjSecUndertaking1"
+                        title="Declaration"
+                        titleUppercase="false"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection id="objSection04">
+                                <uxap:blocks>
+                                    <VBox id="idObjSecdeclaVbox">
+                                        <core:Fragment
+                                            fragmentName="com.nhpc.zhrinsrtf8apprs1.fragments.sections.AllFormDeclaration"
+                                            type="XML"
+                                        />
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection> -->
+
                     <!-- History With Remarks Section -->
                     <uxap:ObjectPageSection
                         id="idObjSecHistory"
@@ -238,8 +304,6 @@
                             </uxap:ObjectPageSubSection>
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
-
-                   
                 </uxap:sections>
             </uxap:ObjectPageLayout>
         </content>
@@ -263,11 +327,8 @@
                     icon="sap-icon://undo"
                     type="Critical"
                     press="onActionBtnPress"
-                    visible="{= ${viewModel>/Header/Status} === 'Confirmed' }" 
-                    
+                    visible="{= ${viewModel>/Header/Status} === 'Confirmed' }"
                 />
-                
-
             </OverflowToolbar>
         </footer>
     </Page>
