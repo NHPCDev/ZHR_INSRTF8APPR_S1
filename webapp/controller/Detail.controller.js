@@ -23,7 +23,7 @@ sap.ui.define([
             this.getView().addStyleClass("sapUiSizeCompact");
 
         },
-        _onRoutePatternMatched:async function (oEvent) {
+        _onRoutePatternMatched: async function (oEvent) {
             this.getModel().refresh();
             var oViewModel = this.getModel("viewModel");
 
@@ -38,13 +38,15 @@ sap.ui.define([
                 this._loadPreviewData();
             } else {
                 oViewModel.setProperty("/mode", "Display");
-                this._loadData(sPernr,sInternalID); 
-                this._getHistoryWithRemarksData(sPernr,sInternalID);
+                this._loadData(sPernr, sInternalID);
+                this._getHistoryWithRemarksData(sPernr, sInternalID);
             }
             this._getEmployeeDetails(Userid);
+           
 
 
         },
+
         _loadPreviewData: function () {
 
             var oModel = this.getModel();
@@ -116,7 +118,7 @@ sap.ui.define([
                     new Filter("InternalID", FilterOperator.EQ, sInternalID)
                 ],
                 urlParameters: {
-                    "$expand": "SELF_RECORDS,RELATIVE_RECORDS"
+                    "$expand": "SELF_RECORDS,RELATIVE_RECORDS,EMP_TO_MATERIAL8"
                 },
                 success: function (oData) {
                     BusyIndicator.hide();
@@ -128,19 +130,33 @@ sap.ui.define([
                     oViewModel.setProperty("/Header", oHeader);
                     oViewModel.setProperty("/EmpDetails/DESIG", oHeader.Designation);
                     oViewModel.setProperty("/EmpDetails/DEP", oHeader.Department);
+                    // //for declaration
+                    // oViewModel.setProperty("/Declarationtext", oData.results[0].Declarationtext || "");
+                    // oViewModel.setProperty("/declaration", [
+                    //     {
+                    //         text: oData.results[0].Declarationtext || "",
+                    //         selected: oData.results[0].Undertakingflg === "X"
+                    //     }
+                    // ]);
 
                     var aSelfDetails = oHeader.SELF_RECORDS.results || [];
                     aSelfDetails.forEach(function (oItem, iIndex) {
                         oItem.SelfNo = String(iIndex + 1);
                     });
                     oViewModel.setProperty("/SelfDetails", aSelfDetails);
-                    // oViewModel.setProperty("/RelativeDetails", oHeader.RELATIVE_RECORDS.results || []);
-                    var aRelativeDetails = oHeader.RELATIVE_RECORDS.results || [];
 
+                    var aRelativeDetails = oHeader.RELATIVE_RECORDS.results || [];
                     aRelativeDetails.forEach(function (oItem, iIndex) {
                         oItem.SlNo = String(iIndex + 1);
                     });
                     oViewModel.setProperty("/RelativeDetails", aRelativeDetails);
+
+                    //set material relationship data
+                    var aMaterialDetails = oHeader.EMP_TO_MATERIAL8.results || [];
+                    aMaterialDetails.forEach(function (oItem, iIndex) {
+                        oItem.SlNo = String(iIndex + 1);
+                    });
+                    oViewModel.setProperty("/MaterialRelationshipDetails", aMaterialDetails);
 
                     oViewModel.setProperty("/editable", false);
 
@@ -158,7 +174,7 @@ sap.ui.define([
 
             })
         },
-        _getHistoryWithRemarksData: function (Pernr,sInternalID) {
+        _getHistoryWithRemarksData: function (Pernr, sInternalID) {
             var oModel = this.getOwnerComponent().getModel();
             var oVM = this.getModel("viewModel");
 
@@ -190,18 +206,18 @@ sap.ui.define([
                 }.bind(this)
             });
         },
-       _getEmployeeDetails: async function (Userid) {
+        _getEmployeeDetails: async function (Userid) {
             var oModel = this.getOwnerComponent().getModel();
             var oVM = this.getModel("viewModel");
             var aFilters = [];
 
             if (Userid) {
                 aFilters.push(
-                    new Filter( "USRID", FilterOperator.EQ, Userid)
+                    new Filter("USRID", FilterOperator.EQ, Userid)
                 );
             } else {
                 aFilters.push(
-                    new Filter( "DFLT", FilterOperator.EQ, "X")
+                    new Filter("DFLT", FilterOperator.EQ, "X")
                 );
             }
             BusyIndicator.show();
@@ -217,7 +233,7 @@ sap.ui.define([
 
                             oVM.setProperty("/EmpDetails", oEmp);
                             // console.log("Employee Details", oEmp);
-                            if(Userid){
+                            if (Userid) {
                                 oVM.setProperty("/EmpDetails/DESIG", "");
                                 oVM.setProperty("/EmpDetails/DEP", "");
                             }
@@ -303,13 +319,7 @@ sap.ui.define([
                 };
 
             });
-            // var aRelativePayload = aRelative.map(function (oItem) {
 
-            //     return Object.assign({}, oItem, {
-            //         Pernr: oHeader.Pernr
-            //     });
-
-            // });
             var aRelativePayload = aRelative.map(function (oItem) {
 
                 var oPayloadItem = Object.assign({}, oItem, {
@@ -323,18 +333,6 @@ sap.ui.define([
 
             });
 
-
-            // var oPayload = {
-            //     DPClientID: oHeader.DPClientID,
-            //     // DateOfJoiningDP: oHeader.DateOfJoiningDP,
-            //     NoOfSecuritiesheld: oHeader.NoOfSecuritiesheld,
-            //     Institution: oHeader.Institution,
-            //     PastEmployer: oHeader.PastEmployer,
-            //     Status: sActionFlag,
-
-            //     RELATIVE_RECORDS: aRelative
-            // };
-
             var oPayload = {
 
                 Institution: oHeader.Institution,
@@ -347,7 +345,7 @@ sap.ui.define([
                 RELATIVE_RECORDS: aRelativePayload
 
             };
-            if(oHeader.InternalID){
+            if (oHeader.InternalID) {
                 oPayload.InternalID = oHeader.InternalID
             }
             console.log("Payload For Create", oPayload);
@@ -1515,11 +1513,8 @@ sap.ui.define([
             // console.log("Return Header", oHeader);
             var aSelfDetails = oViewModel.getProperty("/SelfDetails") || [];
             var aRelativeDetails = oViewModel.getProperty("/RelativeDetails") || [];
-            // var RejectionRemarks = oHeader.RejectionRemarks;
-            // if(!RejectionRemarks){
-            //     messenger.error( this.getText("rejectionRemarksMandatoryMsg") );
-            //     return;
-            // }
+            var aMaterialDetails = oViewModel.getProperty("/MaterialRelationshipDetails") || [];
+
 
             var aSelfPayload = aSelfDetails.map(function (oItem) {
 
@@ -1538,7 +1533,15 @@ sap.ui.define([
                 });
 
                 delete oPayloadItem.SlNo;
+                return oPayloadItem;
+            });
+            var aMaterialPayload = aMaterialDetails.map(function (oItem) {
 
+                var oPayloadItem = Object.assign({}, oItem, {
+                    Pernr: oHeader.Pernr,
+                });
+
+                delete oPayloadItem.SlNo;
                 return oPayloadItem;
 
             });
@@ -1549,6 +1552,8 @@ sap.ui.define([
                 Status: "Returned",
 
                 Institution: oHeader.Institution,
+                Institution2: oHeader.Institution2,
+                Institution3: oHeader.Institution3,
                 PastEmployer: oHeader.PastEmployer,
                 DateOfJoiningDP: oHeader.DateOfJoiningDP,
                 RejectionRemarks: oHeader.RejectionRemarks,
@@ -1561,19 +1566,22 @@ sap.ui.define([
                 Designation: oHeader.Designation,
                 Department: oHeader.Department,
                 Userid: oHeader.Userid,
-                ApprovalFlag:'8',
+                ApprovalFlag: '8',
+                //  Declarationtext: oViewModel.getProperty("/Declarationtext") || "",
+                // Undertakingflg: oViewModel.getProperty("/declaration/0/selected") ? "X" : "",
 
 
                 SELF_RECORDS: [],
 
-                RELATIVE_RECORDS: []
+                RELATIVE_RECORDS: [],
+                EMP_TO_MATERIAL8: []
 
             };
-            if(oHeader.InternalID){
+            if (oHeader.InternalID) {
                 oPayload.InternalID = oHeader.InternalID
             }
 
-            // console.log("Return Payload", oPayload);
+            console.log("Return Payload", oPayload);
 
             BusyIndicator.show();
 
@@ -1617,6 +1625,13 @@ sap.ui.define([
                 }.bind(this)
 
             });
+
+        },
+        onManageMaterialRelationshipTableUpdateFinish: function (oEvent) {
+            var oResourceBundle = this.getResourceBundle(),
+                iCount = oEvent.getParameter("total");
+            var sTitle = oResourceBundle.getText("ManageMaterialRelativeTableTitle") + " (" + iCount + ")";
+            this.byId("idmaterialRelativeTableTitle").setText(sTitle);
 
         },
 
