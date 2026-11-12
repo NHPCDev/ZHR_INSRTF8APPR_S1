@@ -66,7 +66,7 @@
                                     >
                                         <core:Item
                                             id="idCmboxItmStatusFilter"
-                                            key="{Statustext}"
+                                            key="{StatusCode}"
                                             text="{Statustext}"
                                         />
                                     </ComboBox>
@@ -234,10 +234,7 @@
 
                                 <ObjectStatus
                                     id="idcellValComp12"
-                                    text="{
-                                        path:'Status',
-                                        formatter: '.formatter.formatStatusText'
-                                    }"
+                                   text="{StatusText}"
                                     class="statusBoldText"
                                     state="{
                                         path:'Status',

@@ -21,7 +21,7 @@
                 >
                     <Text
                         id="idTextDeclaration"
-                        text="{i18n>declaration}"
+                        text="{i18n>declarations}"
                     />
                 </Column>
                 <Column

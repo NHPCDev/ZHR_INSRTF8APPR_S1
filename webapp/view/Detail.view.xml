@@ -56,10 +56,7 @@
                                     <ObjectStatus
                                         id="idHdtTitleEHdrHboxVboxSt"
                                         title="{i18n>HeaderStatusText}"
-                                        text="{
-                                            path:'viewModel>/Header/Status',
-                                            formatter:'.formatter.formatStatusText'
-                                        }"
+                                       text="{viewModel>/Header/StatusText}"
                                         class="sapMObjectStatusMedium statusBoldText"
                                         state="{
                                             path:'viewModel>/Header/Status',
@@ -107,10 +104,7 @@
                                     <ObjectStatus
                                         id="idHdtTitleSHdrHboxVboxSt"
                                         title="{i18n>HeaderStatusText}"
-                                        text="{
-                                            path:'viewModel>/Header/Status',
-                                            formatter:'.formatter.formatStatusText'
-                                        }"
+                                        text="{viewModel>/Header/StatusText}"
                                         class="sapMObjectStatusMedium statusBoldText"
                                         state="{
                                             path:'viewModel>/Header/Status',
@@ -262,7 +256,7 @@
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
 
-                    <!-- declarations
+                    <!-- declarations -->
                     <uxap:ObjectPageSection
                         id="idObjSecUndertaking1"
                         title="Declaration"
@@ -280,7 +274,7 @@
                                 </uxap:blocks>
                             </uxap:ObjectPageSubSection>
                         </uxap:subSections>
-                    </uxap:ObjectPageSection> -->
+                    </uxap:ObjectPageSection>
 
                     <!-- History With Remarks Section -->
                     <uxap:ObjectPageSection
@@ -291,7 +285,7 @@
                         <uxap:subSections>
                             <uxap:ObjectPageSubSection
                                 id="idObjSubSecHistory"
-                                visible="{= ${viewModel>/Header/Status} === 'Confirmed' || ${viewModel>/Header/Status} === 'Returned' }"
+                                visible="{= ${viewModel>/Header/Status} === '02' || ${viewModel>/Header/Status} === '04' }"
                             >
                                 <uxap:blocks>
                                     <VBox id="idObjSecHistoryVbox">
@@ -327,7 +321,7 @@
                     icon="sap-icon://undo"
                     type="Critical"
                     press="onActionBtnPress"
-                    visible="{= ${viewModel>/Header/Status} === 'Confirmed' }"
+                    visible="{= ${viewModel>/Header/Status} === '02' }"
                 />
             </OverflowToolbar>
         </footer>

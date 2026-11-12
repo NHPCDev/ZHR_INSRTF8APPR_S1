@@ -477,10 +477,10 @@
                             formatter:'.formatter.formatUndertakingText'
                         }"
                     />
-                    <!-- declaration text
+                    <!-- declaration text -->
                     <Title
                         id="idTitlePreviewDeclaration"
-                        text="Declaration"
+                        text="{i18n>previewDeclaration}"
                         level="H4"
                         class="sapUiMediumMarginTop"
                     />
@@ -527,7 +527,7 @@
                                 </cells>
                             </ColumnListItem>
                         </items>
-                    </Table> -->
+                    </Table>
                 </VBox>
             </ScrollContainer>
         </content>

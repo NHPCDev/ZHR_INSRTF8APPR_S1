@@ -88,7 +88,7 @@ sap.ui.define([
                         // RecommendedBy: oItem.RecommendedBy,
                         // ApprovedBy: oItem.ApprovedBy,
                         // AuthorizedBy: oItem.AuthorizedBy,
-                        Status: this.formatter.formatStatusText(oItem.Status)
+                        Status: oItem.StatusText
                     };
 
                 }.bind(this));

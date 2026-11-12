@@ -4,7 +4,6 @@
 >
     <Table
         id="idmaterialRelativeTable"
-        mode="MultiSelect"
         items="{viewModel>/MaterialRelationshipDetails}"
         updateFinished="onManageMaterialRelationshipTableUpdateFinish"
     >

@@ -42,7 +42,7 @@ sap.ui.define([
                 this._getHistoryWithRemarksData(sPernr, sInternalID);
             }
             this._getEmployeeDetails(Userid);
-           
+
 
 
         },
@@ -131,13 +131,13 @@ sap.ui.define([
                     oViewModel.setProperty("/EmpDetails/DESIG", oHeader.Designation);
                     oViewModel.setProperty("/EmpDetails/DEP", oHeader.Department);
                     // //for declaration
-                    // oViewModel.setProperty("/Declarationtext", oData.results[0].Declarationtext || "");
-                    // oViewModel.setProperty("/declaration", [
-                    //     {
-                    //         text: oData.results[0].Declarationtext || "",
-                    //         selected: oData.results[0].Undertakingflg === "X"
-                    //     }
-                    // ]);
+                    oViewModel.setProperty("/Declarationtext", oData.results[0].Declarationtext || "");
+                    oViewModel.setProperty("/declaration", [
+                        {
+                            text: oData.results[0].Declarationtext || "",
+                            selected: oData.results[0].Undertakingflg === "X"
+                        }
+                    ]);
 
                     var aSelfDetails = oHeader.SELF_RECORDS.results || [];
                     aSelfDetails.forEach(function (oItem, iIndex) {
@@ -279,9 +279,9 @@ sap.ui.define([
             var sBtnId = oEvent.getSource().getId();
 
             if (sBtnId.indexOf("idSaveBtn") > -1) {
-                this.sActionFlag = "Draft"
+                this.sActionFlag = "01"
             } else if (sBtnId.indexOf("idSubmitBtn") > -1) {
-                this.sActionFlag = "Confirmed"
+                this.sActionFlag = "02"
             }
 
             //madatory validations
@@ -289,7 +289,7 @@ sap.ui.define([
                 return;
             }
 
-            var sConfirmMessage = this.sActionFlag === "Draft" ? this.getText("beforeSaveSuccessMsg") : this.getText("confirmationMessage");
+            var sConfirmMessage = this.sActionFlag === "01" ? this.getText("beforeSaveSuccessMsg") : this.getText("confirmationMessage");
 
             messenger.confirm(this.getText("confirmationTitle"), sConfirmMessage, this.getText("cnfBtnTxt"), this.getText("cancelBtn"),
                 function () {
@@ -359,8 +359,8 @@ sap.ui.define([
 
                     BusyIndicator.hide();
                     var sDPClientID = oData.DPClientID;
-                    var sMessage = sActionFlag === "Draft" ? this.getText("saveSuccessMessage") : this.getText("submitSuccessMessage");
-                    // var sMessage = sActionFlag === "Draft" ? this.getText("saveSuccessMessage", [sDPClientID]) : this.getText("submitSuccessMessage", [sDPClientID]);
+                    var sMessage = sActionFlag === "01" ? this.getText("saveSuccessMessage") : this.getText("submitSuccessMessage");
+                    // var sMessage = sActionFlag === "01" ? this.getText("saveSuccessMessage", [sDPClientID]) : this.getText("submitSuccessMessage", [sDPClientID]);
 
                     messenger.success(sMessage,
                         function () {
@@ -1510,7 +1510,7 @@ sap.ui.define([
             var oModel = this.getModel();
 
             var oHeader = oViewModel.getProperty("/Header");
-            // console.log("Return Header", oHeader);
+            console.log("Return Header", oHeader);
             var aSelfDetails = oViewModel.getProperty("/SelfDetails") || [];
             var aRelativeDetails = oViewModel.getProperty("/RelativeDetails") || [];
             var aMaterialDetails = oViewModel.getProperty("/MaterialRelationshipDetails") || [];
@@ -1549,7 +1549,7 @@ sap.ui.define([
             var oPayload = {
 
                 Pernr: oHeader.Pernr,
-                Status: "Returned",
+                Status: "04",
 
                 Institution: oHeader.Institution,
                 Institution2: oHeader.Institution2,
@@ -1567,6 +1567,8 @@ sap.ui.define([
                 Department: oHeader.Department,
                 Userid: oHeader.Userid,
                 ApprovalFlag: '8',
+                Declarationtext: oHeader.Declarationtext,
+                Undertakingflg: oHeader.Undertakingflg,
                 //  Declarationtext: oViewModel.getProperty("/Declarationtext") || "",
                 // Undertakingflg: oViewModel.getProperty("/declaration/0/selected") ? "X" : "",
 
