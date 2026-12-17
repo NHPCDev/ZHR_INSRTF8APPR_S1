@@ -56,7 +56,7 @@
                                     <ObjectStatus
                                         id="idHdtTitleEHdrHboxVboxSt"
                                         title="{i18n>HeaderStatusText}"
-                                       text="{viewModel>/Header/StatusText}"
+                                        text="{viewModel>/Header/StatusText}"
                                         class="sapMObjectStatusMedium statusBoldText"
                                         state="{
                                             path:'viewModel>/Header/Status',
@@ -235,7 +235,7 @@
                     </uxap:ObjectPageSection>
 
                     <!-- undertakings -->
-                    <uxap:ObjectPageSection
+                    <!-- <uxap:ObjectPageSection
                         id="idObjSecUndertaking"
                         titleUppercase="false"
                         title="{i18n>Declaration}"
@@ -254,7 +254,7 @@
                                 </uxap:blocks>
                             </uxap:ObjectPageSubSection>
                         </uxap:subSections>
-                    </uxap:ObjectPageSection>
+                    </uxap:ObjectPageSection> -->
 
                     <!-- declarations -->
                     <uxap:ObjectPageSection
@@ -315,13 +315,14 @@
                     press="onPreview"
                     
                 /> -->
+                <!-- visible="{= ${viewModel>/Header/Status} === '02' &amp;&amp; ${viewModel>/isReturnAllowed} }" -->
                 <Button
                     id="idRtnBtn"
                     text="{i18n>returnBtnTxt}"
                     icon="sap-icon://undo"
                     type="Critical"
                     press="onActionBtnPress"
-                    visible="{= ${viewModel>/Header/Status} === '02' }"
+                    visible="{= ${viewModel>/Header/Status} === '02' &amp;&amp; ${viewModel>/isReturnAllowed} }"
                 />
             </OverflowToolbar>
         </footer>

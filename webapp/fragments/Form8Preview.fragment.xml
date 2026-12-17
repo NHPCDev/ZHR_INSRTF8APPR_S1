@@ -462,7 +462,7 @@
 
                     <!-- Undertaking -->
 
-                    <Title
+                    <!-- <Title
                         id="idTitlePreviewDisclosure"
                         text="{i18n>previewOtherDisclosure}"
                         level="H4"
@@ -476,7 +476,7 @@
                             path:'viewModel>/Header/UndertakingText',
                             formatter:'.formatter.formatUndertakingText'
                         }"
-                    />
+                    /> -->
                     <!-- declaration text -->
                     <Title
                         id="idTitlePreviewDeclaration"

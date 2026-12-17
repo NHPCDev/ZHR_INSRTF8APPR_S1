@@ -130,6 +130,8 @@ sap.ui.define([
                     oViewModel.setProperty("/Header", oHeader);
                     oViewModel.setProperty("/EmpDetails/DESIG", oHeader.Designation);
                     oViewModel.setProperty("/EmpDetails/DEP", oHeader.Department);
+                    // Fetch configured return days and check eligibility
+                    this._getForm8ReturnDays();
                     // //for declaration
                     oViewModel.setProperty("/Declarationtext", oData.results[0].Declarationtext || "");
                     oViewModel.setProperty("/declaration", [
@@ -1569,6 +1571,8 @@ sap.ui.define([
                 ApprovalFlag: '8',
                 Declarationtext: oHeader.Declarationtext,
                 Undertakingflg: oHeader.Undertakingflg,
+                Reldefinition: oHeader.Reldefinition,
+                Matdefinition: oHeader.Matdefinition,
                 //  Declarationtext: oViewModel.getProperty("/Declarationtext") || "",
                 // Undertakingflg: oViewModel.getProperty("/declaration/0/selected") ? "X" : "",
 
@@ -1636,7 +1640,57 @@ sap.ui.define([
             this.byId("idmaterialRelativeTableTitle").setText(sTitle);
 
         },
+        _getForm8ReturnDays: function () {
+            var oModel = this.getModel();
+            var oViewModel = this.getModel("viewModel");
 
+            oViewModel.setProperty("/isReturnAllowed", false);
+
+            oModel.read("/F8ReturndaysSet", {
+                success: function (oData) {
+                    var aResults = oData.results || [];
+
+                    if (!aResults.length) {
+                        return;
+                    }
+
+                    var iReturnDays = parseInt(aResults[0].R8Returnallowed, 10);
+
+                    if (isNaN(iReturnDays) || iReturnDays < 0) {
+                        return;
+                    }
+
+                    oViewModel.setProperty("/ReturnAllowedDays",
+                        parseInt(oData.results[0].R8Returnallowed, 10)
+                    );
+                    this._checkReturnEligibility();
+                }.bind(this),
+                error: function () {
+                    oViewModel.setProperty("/isReturnAllowed", false);
+                }
+            });
+        },
+        _checkReturnEligibility: function () {
+            var oViewModel = this.getModel("viewModel");
+            var oHeader = oViewModel.getProperty("/Header");
+
+            var sDate = oHeader.ConfirmedOn;
+            var oConfirmedDate = new Date(
+                sDate.substring(0, 4),
+                sDate.substring(4, 6) - 1,
+                sDate.substring(6, 8)
+            );
+
+            var iReturnDays = oViewModel.getProperty("/ReturnAllowedDays");
+            var iElapsedDays = Math.floor(
+                (new Date() - oConfirmedDate) / (1000 * 60 * 60 * 24)
+            );
+
+            oViewModel.setProperty(
+                "/isReturnAllowed",
+                iElapsedDays >= 0 && iElapsedDays <= iReturnDays
+            );
+        },
 
     });
 });
