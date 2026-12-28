@@ -6,15 +6,17 @@ sap.ui.define([
     "sap/ui/core/Fragment",
     "sap/ui/model/Sorter",
     "sap/ui/model/Filter",
-    "sap/ui/model/FilterOperator"
+    "sap/ui/model/FilterOperator",
+    "sap/m/PDFViewer"
 
-], function (BaseController, messenger, formatter, BusyIndicator, Fragment, Sorter, Filter, FilterOperator) {
+], function (BaseController, messenger, formatter, BusyIndicator, Fragment, Sorter, Filter, FilterOperator, PDFViewer) {
     "use strict";
 
     return BaseController.extend("com.nhpc.zhrinsrtf8apprs1.controller.Detail", {
 
         formatter: formatter,
         onInit: function () {
+            this._pdfViewer = new PDFViewer({ isTrustedSource: true });
 
             this.getRouter().getRoute("RouteDetail").attachPatternMatched(this._onRoutePatternMatched, this);
 
@@ -1690,6 +1692,23 @@ sap.ui.define([
                 "/isReturnAllowed",
                 iElapsedDays >= 0 && iElapsedDays <= iReturnDays
             );
+        },
+        onPreviewPdf: function () {
+            var oViewModel = this.getModel("viewModel");
+            var oModel = this.getModel();
+
+            var sEmpno = oViewModel.getProperty("/EmpDetails/PERNR");
+            var sInternalID = oViewModel.getProperty("/InternalID")
+            var sUrl =
+                oModel.sServiceUrl +
+                "/AdobeFormVIIISet(Empno='" + encodeURIComponent(sEmpno) +
+                "',InternalID='" + encodeURIComponent(sInternalID) +
+                "',Formname='FormVIII'" +
+                ")/$value";
+
+            this._pdfViewer.setSource(sUrl);
+            this._pdfViewer.setTitle(this.getText("attachmentTitle"));
+            this._pdfViewer.open();
         },
 
     });

@@ -121,7 +121,7 @@
                                 text="{i18n>previewBtnTxt}"
                                 icon="sap-icon://show"
                                 type="Emphasized"
-                                press="onPreview"
+                                press="onPreviewPdf"
                             />
                         </uxap:actions>
                     </uxap:ObjectPageDynamicHeaderTitle>
