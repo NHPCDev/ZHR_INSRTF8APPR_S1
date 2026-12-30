@@ -3,11 +3,15 @@
     xmlns="sap.m"
 >
     <VBox id="idAprCboxRem">
-        <List id="idAprHistLst" items="{viewModel>/History}">
-            <FeedListItem id="idAprFd"
+        <List
+            id="idAprHistLst"
+            items="{viewModel>/History}"
+        >
+            <FeedListItem
+                id="idAprFd"
                 sender="{viewModel>ChangedBy}"
                 senderActive="false"
-                info="{viewModel>Status}"
+                info="{viewModel>StatusText}"
                 icon="sap-icon://person-placeholder"
                 iconDisplayShape="Square"
                 iconSize="M"
